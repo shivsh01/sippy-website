@@ -35,7 +35,7 @@ export default async function Home() {
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
             href="/download"
-            className="inline-flex min-h-16 items-center gap-3 rounded-full bg-ember px-6 whitespace-nowrap sm:px-8 text-xl font-bold transition-colors hover:bg-ember-deep"
+            className="inline-flex min-h-16 items-center gap-2 rounded-full bg-ember px-4 min-[24rem]:gap-3 min-[24rem]:px-6 whitespace-nowrap sm:px-8 text-xl font-bold transition-colors hover:bg-ember-deep"
           >
             <DownloadIcon />
             Download for Windows
