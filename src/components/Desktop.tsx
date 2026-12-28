@@ -32,7 +32,10 @@ export function Desktop() {
 function Taskbar({ sips }: { sips: number }) {
   const shown = Math.min(sips, DAILY_GOAL);
   return (
-    <div className="flex h-14 items-center justify-between border-t border-white/10 bg-taskbar px-5 text-sm sm:px-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:px-16">
+    <div
+      data-floor
+      className="flex h-14 items-center justify-between border-t border-white/10 bg-taskbar px-5 text-sm sm:px-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:px-16"
+    >
       <div className="flex items-center gap-3">
         <span className="flex gap-1" aria-hidden>
           {Array.from({ length: DAILY_GOAL }, (_, index) => (
@@ -58,7 +61,7 @@ function Ripples() {
   return (
     <svg
       viewBox="-600 -150 1200 300"
-      className="absolute right-[calc(var(--edge)-20rem)] bottom-[-7rem] w-[52rem] lg:right-[calc(var(--edge)-29rem)] lg:bottom-[-10rem] lg:w-[76rem]"
+      className="absolute right-[calc(var(--edge)-20rem)] bottom-[-7rem] ripples w-[52rem] lg:right-[calc(var(--edge)-29rem)] lg:bottom-[-10rem] lg:w-[76rem]"
       fill="none"
       aria-hidden
     >

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type Dispatch, type RefObject } from "react";
 import type { Visit, VisitEvent } from "@/lib/visit";
+import { splash } from "@/lib/water";
 import { WaterDrop } from "./WaterDrop";
 
 export const DEFAULT_MESSAGE = "Psst… time for a sip of water!";
@@ -49,7 +50,11 @@ export function Reminder({ visit, dispatch, message = DEFAULT_MESSAGE }: Props) 
               type="button"
               ref={visits > 1 ? takeLostFocus : undefined}
               className="min-h-11 cursor-pointer rounded-full bg-copper px-5 font-bold whitespace-nowrap text-white transition-colors hover:bg-copper-deep"
-              onClick={() => dispatch("drank")}
+              onClick={() => {
+                const box = character.current?.getBoundingClientRect();
+                if (box) splash(box.left + box.width / 2, box.top + box.height * 0.3, 40);
+                dispatch("drank");
+              }}
             >
               Drank it
             </button>

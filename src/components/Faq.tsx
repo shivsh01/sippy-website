@@ -49,7 +49,7 @@ export function Faq() {
       aria-labelledby="faq-title"
       className="grid gap-x-16 gap-y-10 px-5 py-20 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-16 lg:py-28"
     >
-      <Title id="faq-title">Before you let it in</Title>
+      <Title id="faq-title" act="rise" text="Before you let it in" />
       <div className="divide-y divide-white/20 border-y border-white/20">
         {QUESTIONS.map(({ question, answer }) => (
           <details key={question} className="group">

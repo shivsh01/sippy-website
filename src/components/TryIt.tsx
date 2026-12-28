@@ -2,7 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useVisit } from "@/lib/visit";
+import { Intro } from "./Intro";
 import { DEFAULT_MESSAGE, Reminder } from "./Reminder";
+import { Title } from "./Title";
 import { Tray } from "./Tray";
 
 /** The same limit as in the app. */
@@ -49,15 +51,11 @@ export function TryIt() {
       className="grid gap-x-16 gap-y-10 px-5 py-20 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-16 lg:py-32"
     >
       <div className="lg:self-end">
-        <h2
-          id={`${id}-title`}
-          className="font-display text-[min(11vw,4rem)] leading-none text-balance lg:text-[clamp(3.25rem,4.6vw,5.5rem)]"
-        >
-          Put words in Sippy’s mouth.
-        </h2>
-        <p className="mt-6 max-w-md text-lg leading-relaxed text-pretty">
-          Be nice, be bossy, or use your own language. Sippy says whatever you write.
-        </p>
+        <Title id={`${id}-title`} act="type" text="Put words in Sippy’s mouth." />
+        <Intro
+          className="mt-6 max-w-md"
+          text="Be nice, be bossy, or use your own language. Sippy says whatever you write."
+        />
       </div>
 
       <div

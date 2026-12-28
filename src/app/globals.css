@@ -4,6 +4,8 @@
   --color-forest: #072b1c;
   --color-taskbar: #113a29;
   /* White on ember is only readable when large and bold. Small buttons use copper. */
+  /* Sippy's blue, but dark enough for white text. */
+  --color-water: #1769b8;
   --color-ember: #da6119;
   --color-ember-deep: #c25312;
   --color-copper: #aa5b2b;
@@ -54,7 +56,7 @@
   display: inline-block;
   transform-origin: 50% 90%;
 }
-.letter {
+.headline .letter {
   animation: letter-fall 0.7s backwards;
   animation-delay: calc(var(--i) * 40ms);
 }
@@ -224,21 +226,6 @@
   }
 }
 
-/* Section titles rise as they scroll into view, where the browser supports it. */
-@supports (animation-timeline: view()) {
-  .rise {
-    animation: rise linear backwards;
-    animation-timeline: view();
-    animation-range: entry 0% cover 28%;
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(3rem);
-  }
-}
-
 .visit {
   animation: visit 0.3s ease-out backwards;
 }
@@ -249,8 +236,244 @@
   }
 }
 
+/* The cursor is a drop that points with its tip, and gets a face on things to click. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3C13 4 28 9 28 19a9 9 0 0 1-9 9C9 28 4 13 3 3z' fill='%232f95ee' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M23.500 15.500q1.500 2 1 4.500' stroke='%239fd2ff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
+        3 3,
+      auto;
+  }
+  :is(a, button, summary, label:has(input)) {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3 3C16 4 36 11 36 24a12 12 0 0 1-12 12C11 36 4 16 3 3z' fill='%232f95ee' stroke='white' stroke-width='2.500' stroke-linejoin='round'/%3E%3Cellipse cx='18' cy='20' rx='2' ry='3' fill='%2312355f'/%3E%3Cellipse cx='27' cy='20' rx='2' ry='3' fill='%2312355f'/%3E%3Cpath d='M19 27q3.500 3.500 7 0' stroke='%2312355f' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
+        3 3,
+      pointer;
+  }
+}
+
+/* Water that moves by itself. The button in the header stops it. */
+:root[data-still] .flow {
+  animation-play-state: paused;
+}
+.wave {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C40 0 80 0 120 20S200 40 240 20V40H0z'/%3E%3C/svg%3E")
+    0 0 / 15rem 2.5rem repeat-x;
+  animation: wave-along var(--wave-speed, 5s) linear infinite;
+}
+@keyframes wave-along {
+  to {
+    mask-position: 15rem 0;
+  }
+}
+.float {
+  animation: float 3.2s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from {
+    transform: translateY(0.5rem) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-0.5rem) rotate(5deg);
+  }
+}
+.air {
+  animation: air 6s linear infinite;
+}
+@keyframes air {
+  from {
+    transform: translate(0, 100%);
+  }
+  33% {
+    transform: translate(1rem, -28vh);
+  }
+  66% {
+    transform: translate(-1rem, -56vh);
+  }
+  to {
+    transform: translate(0.5rem, -84vh);
+    opacity: 0;
+  }
+}
+
+/* The large button fills up from below. */
+.pour {
+  background-image: linear-gradient(var(--color-ember-deep), var(--color-ember-deep));
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 0;
+  transition: background-size 0.35s ease-out;
+}
+.pour:hover {
+  background-size: 100% 100%;
+}
+
+/* Scrolling. ScrollEffects.tsx sets --p and data-in. */
+@media (prefers-reduced-motion: no-preference) {
+  @media (width >= 64rem) {
+    .hero-copy {
+      transform: translateY(calc(var(--p, 0) * 9rem));
+    }
+  }
+  .ripples {
+    transform: scale(calc(1 + var(--p, 0) * 0.7));
+  }
+}
+.flood-water {
+  --level: calc(var(--p, 0) * 0.78);
+  transform: translateY(calc((1 - var(--level)) * 100%));
+}
+/* From the lowest line up, as the water gets there. */
+.flood-line {
+  opacity: clamp(0.3, (var(--p, 0) - var(--from)) * 6, 1);
+}
+.flood-line-0 {
+  --from: 0.62;
+}
+.flood-line-1 {
+  --from: 0.36;
+}
+.flood-line-2 {
+  --from: 0.1;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :is(.title .letter, .intro [style], .card) {
+    opacity: 0;
+  }
+  :is(.title .letter, .intro [style], .card)[data-in],
+  [data-in] :is(.letter, [style]) {
+    opacity: 1;
+  }
+}
+.intro [style] {
+  display: inline-block;
+}
+.intro[data-in] [style] {
+  animation: surface 0.5s ease-out backwards;
+  animation-delay: calc(0.3s + var(--i) * 28ms);
+}
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(0.9em);
+  }
+}
+.card[data-in] {
+  animation: card-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+.card:nth-child(even) {
+  --tilt: 3deg;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(5rem) rotate(var(--tilt, -3deg)) scale(0.94);
+  }
+}
+
+/* The titles act out what they say. */
+.title[data-in] .letter {
+  animation: 0.6s backwards;
+  animation-delay: calc(var(--i) * var(--pace, 28ms));
+}
+/* "Put words in Sippy's mouth." is typed. */
+.title-type {
+  --pace: 55ms;
+}
+.title-type[data-in] .letter {
+  animation-name: typed;
+  animation-duration: 0.12s;
+}
+@keyframes typed {
+  from {
+    opacity: 0;
+    transform: translateY(-0.12em);
+  }
+}
+/* "pop-ups." is closed, and of course comes back. */
+.title-pop[data-in] .letter {
+  animation-name: popped;
+}
+@keyframes popped {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+.title-pop[data-in] .word:last-child {
+  animation: closed 1.8s 1.7s;
+}
+@keyframes closed {
+  15%,
+  55% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+}
+/* "leave." walks off, and comes back. */
+.title:is(.title-leave, .title-rise)[data-in] .letter {
+  animation-name: risen;
+}
+@keyframes risen {
+  from {
+    opacity: 0;
+    transform: translateY(0.9em) rotate(12deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-0.12em) rotate(-3deg);
+  }
+}
+.title-leave[data-in] .word:last-child {
+  animation: walked-off 5s 1.6s;
+}
+.title-leave[data-in] .word:last-child .letter > span {
+  animation: ripple 0.3s ease-in-out 1.6s 17;
+}
+@keyframes walked-off {
+  40%,
+  55% {
+    transform: translateX(100vw);
+  }
+}
+/* "What you drink is your business." is a wave. */
+.title-wave {
+  --pace: 45ms;
+}
+.title-wave[data-in] .letter {
+  animation-name: surface;
+}
+.title-wave[data-in] .letter > span {
+  animation: ripple 0.8s ease-in-out 3;
+  animation-delay: calc(var(--i) * 45ms);
+}
+/* "Let Sippy in." walks in, the last word first. */
+.title-walk[data-in] .word {
+  animation: walked-in 1.3s ease-out backwards;
+}
+.title-walk .word:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.title-walk .word:nth-child(1) {
+  animation-delay: 0.36s;
+}
+.title-walk[data-in] .letter > span {
+  animation: ripple 0.26s ease-in-out 6;
+}
+@keyframes walked-in {
+  from {
+    transform: translateX(-100vw);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rise,
   .visit {
     animation: none;
   }
@@ -258,9 +481,18 @@
     scroll-behavior: auto;
   }
   .letter,
-  .letter > span {
+  .letter > span,
+  .word,
+  .intro *,
+  .card,
+  .flow {
     animation: none !important;
     transition: none;
+  }
+  /* The water is simply there, without a long scroll. */
+  .flood {
+    --p: 1;
+    height: auto;
   }
   /* Nearly instant instead of removed, because the end of an act starts the next one. */
   .walker,

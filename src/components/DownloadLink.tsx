@@ -28,7 +28,7 @@ export function DownloadButton() {
   const isPhone = useIsPhone();
   const [copied, setCopied] = useState(false);
   const className =
-    "inline-flex min-h-16 items-center gap-2 rounded-full bg-ember px-4 text-xl font-bold whitespace-nowrap transition-colors hover:bg-ember-deep min-[24rem]:gap-3 min-[24rem]:px-6 sm:px-8";
+    "inline-flex min-h-16 items-center gap-2 pour rounded-full bg-ember px-4 text-xl font-bold whitespace-nowrap  min-[24rem]:gap-3 min-[24rem]:px-6 sm:px-8";
 
   if (!isPhone) {
     return (

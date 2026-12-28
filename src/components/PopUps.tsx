@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { Intro } from "./Intro";
 import { Title } from "./Title";
 
 const TIMES = ["1:00 PM", "12:00 PM", "11:00 AM", "10:00 AM"];
@@ -92,11 +93,11 @@ export function PopUps() {
       </div>
 
       <div>
-        <Title id="popups-title">You’re too good at closing pop-ups.</Title>
-        <p className="mt-6 max-w-md text-lg leading-relaxed text-pretty">
-          After a week, your hand closes them before you have read a word. A small drop that walks
-          in, looks at you and waits for an answer is much harder to ignore.
-        </p>
+        <Title id="popups-title" act="pop" text="You’re too good at closing pop-ups." />
+        <Intro
+          className="mt-6 max-w-md"
+          text="After a week, your hand closes them before you have read a word. A small drop that walks in, looks at you and waits for an answer is much harder to ignore."
+        />
       </div>
     </section>
   );

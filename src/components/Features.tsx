@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { DragAround } from "./DragAround";
+import { Intro } from "./Intro";
 import { Pace } from "./Pace";
 import { Title } from "./Title";
 import { WaterDrop } from "./WaterDrop";
@@ -12,11 +13,11 @@ export function Features() {
       className="px-5 py-20 sm:px-10 lg:px-16 lg:py-28"
     >
       <div className="max-w-4xl">
-        <Title id="features-title">A good guest knows when to leave.</Title>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">
-          Sippy comes when it suits you, never takes over your keyboard, and is gone again after a
-          click. If you don’t answer, it leaves by itself after a minute.
-        </p>
+        <Title id="features-title" act="leave" text="A good guest knows when to leave." />
+        <Intro
+          className="mt-6 max-w-xl"
+          text="Sippy comes when it suits you, never takes over your keyboard, and is gone again after a click. If you don’t answer, it leaves by itself after a minute."
+        />
       </div>
 
       <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
@@ -77,7 +78,7 @@ function Feature({
   children: ReactNode;
 }) {
   return (
-    <article className={`flex flex-col rounded-3xl p-6 sm:p-8 ${className}`}>
+    <article data-reveal className={`card flex flex-col rounded-3xl p-6 sm:p-8 ${className}`}>
       <h3 className="text-2xl leading-tight font-bold">{title}</h3>
       <p className="mt-3 max-w-md leading-relaxed text-pretty">{text}</p>
       <div className="mt-auto pt-8">{children}</div>

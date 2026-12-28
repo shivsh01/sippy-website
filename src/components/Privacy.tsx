@@ -1,4 +1,5 @@
 import { Title } from "./Title";
+import { Wave } from "./Wave";
 
 const FACTS = [
   {
@@ -19,9 +20,11 @@ export function Privacy() {
   return (
     <section
       aria-labelledby="privacy-title"
-      className="my-12 grid gap-x-16 gap-y-12 bg-copper px-5 py-20 sm:px-10 lg:grid-cols-2 lg:px-16 lg:py-28"
+      className="relative my-24 grid gap-x-16 gap-y-12 bg-copper px-5 py-20 sm:px-10 lg:grid-cols-2 lg:px-16 lg:py-28"
     >
-      <Title id="privacy-title">What you drink is your business.</Title>
+      <Wave className="absolute inset-x-0 bottom-[calc(100%-1px)] text-copper" />
+      <Wave className="absolute inset-x-0 top-[calc(100%-1px)] rotate-180 text-copper" />
+      <Title id="privacy-title" act="wave" text="What you drink is your business." />
       <dl className="space-y-7">
         {FACTS.map(({ title, text }) => (
           <div key={title}>

@@ -22,3 +22,7 @@ npm run build
 - The page describes the app, so check these after an app change: `Features.tsx`,
   `Faq.tsx`, `Privacy.tsx` and `InstallSteps.tsx`.
 - `src/app/opengraph-image.png` is the picture shown when the link is shared.
+- Motion: `WaterLayer.tsx` draws the loose drops, `ScrollEffects.tsx` tells the styles what is
+  in view, and the movements themselves are in `globals.css`. Give anything that moves by
+  itself the class `flow`, so that the button in the header can stop it. Visitors who ask
+  their system for less motion see a still page.
