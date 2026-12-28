@@ -236,20 +236,13 @@
   }
 }
 
-/* The cursor is a drinking straw. On things to click, water runs through it. */
-@media (hover: hover) and (pointer: fine) {
-  html {
-    cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke-linejoin='round'%3E%3Cpath d='M2.500 2.500L22 22L34.500 25.400' stroke='%2303170f' stroke-width='9'/%3E%3Cpath d='M4 4L22 22L33 25' stroke='white' stroke-width='6'/%3E%3Cpath d='M4 4L22 22L33 25' stroke='%23da6119' stroke-width='6' stroke-dasharray='4.500 4'/%3E%3C/svg%3E")
-        2 2,
-      auto;
-  }
-  :is(a, button, summary, label:has(input)) {
-    cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke-linejoin='round'%3E%3Cpath d='M2.500 2.500L22 22L34.500 25.400' stroke='%2303170f' stroke-width='9'/%3E%3Cpath d='M4 4L22 22L33 25' stroke='white' stroke-width='6'/%3E%3Cpath d='M4 4L22 22L33 25' stroke='%232f95ee' stroke-width='6' stroke-dasharray='4.500 4'/%3E%3Cpath d='M33 26C34 30 38 32 38 35a4 4 0 0 1-9 0C29 32 32 30 33 26z' fill='%236bb7f7' stroke='%2303170f' stroke-width='1.500'/%3E%3C/svg%3E")
-        2 2,
-      pointer;
-  }
+/* WaterLayer.tsx draws water around the mouse. This dot is the exact spot, without delay. */
+:root[data-liquid],
+:root[data-liquid] :is(a, button, summary, label) {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='4' fill='white' stroke='%23072b1c' stroke-width='2'/%3E%3C/svg%3E")
+      8 8,
+    auto;
 }
 
 /* Water that moves by itself. The button in the header stops it. */

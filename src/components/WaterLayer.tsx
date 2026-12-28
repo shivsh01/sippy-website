@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Liquid } from "@/lib/liquid";
 import { onSplash } from "@/lib/water";
 
 const GRAVITY = 1500;
 const MAX_DROPS = 160;
 /** The mouse loses a drop after moving this far, in pixels. */
-const TRAIL_STEP = 90;
+const TRAIL_STEP = 140;
 const DRIP_EVERY_MS = 1300;
 const COLORS = ["#2f95ee", "#6bb7f7", "#9fd2ff"];
 
@@ -33,7 +34,7 @@ interface Ring {
 
 const between = (min: number, max: number) => min + Math.random() * (max - min);
 
-/** Draws all loose water: the trail of the mouse, splashes, and drips from the headline. */
+/** Draws all loose water: the cursor, splashes, and drips from the headline. */
 export function WaterLayer() {
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -46,6 +47,7 @@ export function WaterLayer() {
 
     let drops: Drop[] = [];
     let rings: Ring[] = [];
+    const liquid = new Liquid();
     let frame = 0;
     let last = 0;
 
@@ -68,12 +70,15 @@ export function WaterLayer() {
         floor: Infinity,
         ...drop,
       });
-      // Runs only while there is something to draw.
-      if (!frame) {
-        last = performance.now();
-        surface.style.visibility = "visible";
-        frame = requestAnimationFrame(draw);
-      }
+      start();
+    };
+
+    /** Runs only while something moves. */
+    const start = () => {
+      if (frame) return;
+      last = performance.now();
+      surface.style.visibility = "visible";
+      frame = requestAnimationFrame(draw);
     };
 
     const burst = (x: number, y: number, count: number) => {
@@ -126,28 +131,45 @@ export function WaterLayer() {
       }
       rings = rings.filter((ring) => ring.age < 0.6);
       context.globalAlpha = 1;
-      frame = drops.length || rings.length ? requestAnimationFrame(draw) : 0;
-      // An empty layer over the whole window would still cost time while scrolling.
-      if (!frame) surface.style.visibility = "hidden";
+      const flows = liquid.step(seconds);
+      liquid.draw(context);
+      frame = drops.length || rings.length || flows ? requestAnimationFrame(draw) : 0;
     };
 
     let trail: { x: number; y: number } | undefined;
-    const onMove = ({ clientX: x, clientY: y, pointerType }: PointerEvent) => {
-      if (pointerType !== "mouse" || isStill()) return;
+    const onMove = ({ clientX: x, clientY: y, pointerType, target }: PointerEvent) => {
+      if (pointerType !== "mouse") return;
+      if (isStill()) return;
+      // The styles swap the normal cursor for a dot while there is water around it.
+      document.documentElement.setAttribute("data-liquid", "");
+      liquid.moveTo(x, y, whatIsAt(target));
+      start();
       trail ??= { x, y };
       const moved = { x: x - trail.x, y: y - trail.y };
       if (Math.hypot(moved.x, moved.y) < TRAIL_STEP) return;
       trail = { x, y };
-      // From the tip of the straw.
       add({
-        x: x + 4,
-        y: y + 8,
+        x,
+        y,
         vx: moved.x * 0.6 + between(-30, 30),
         vy: between(-40, 40),
         life: 0.8,
       });
     };
-    const onDown = ({ clientX, clientY }: PointerEvent) => burst(clientX, clientY, 14);
+    const onLeave = () => {
+      liquid.hide();
+      start();
+    };
+    /** The button in the header may just have stopped the water. */
+    const onClick = () => {
+      if (!isStill()) return;
+      document.documentElement.removeAttribute("data-liquid");
+      onLeave();
+    };
+    const onDown = ({ clientX, clientY }: PointerEvent) => {
+      liquid.press();
+      burst(clientX, clientY, 14);
+    };
 
     const drip = () => {
       if (isStill() || document.hidden) return;
@@ -174,6 +196,8 @@ export function WaterLayer() {
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("click", onClick);
+    document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(frame);
       clearInterval(dripTimer);
@@ -181,6 +205,9 @@ export function WaterLayer() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("click", onClick);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      document.documentElement.removeAttribute("data-liquid");
     };
   }, []);
 
@@ -191,6 +218,12 @@ export function WaterLayer() {
       className="pointer-events-none invisible fixed inset-0 z-50 size-full"
     />
   );
+}
+
+function whatIsAt(target: EventTarget | null) {
+  if (!(target instanceof Element)) return "page";
+  if (target.closest("textarea, input:not([type=radio])")) return "text";
+  return target.closest("a, button, summary, label") ? "link" : "page";
 }
 
 /** A round drop with a tail that grows with its speed. */
