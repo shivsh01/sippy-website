@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-forest: #072b1c;
+  --color-taskbar: #113a29;
+  /* White on ember is only readable when large and bold. Small buttons use copper. */
+  --color-ember: #da6119;
+  --color-ember-deep: #c25312;
+  --color-copper: #aa5b2b;
+  --color-copper-deep: #924c22;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree), sans-serif;
+  --font-display: var(--font-bagel), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* From the right side of the page to the character. */
+    --edge: clamp(1.25rem, 6vw, 7rem);
+    /* The width of the character. */
+    --drop: 11.5rem;
+    color-scheme: dark;
+  }
+  @media (width >= 64rem) {
+    :root {
+      --drop: 18rem;
+    }
+  }
+  @media (width >= 110rem) and (height >= 56rem) {
+    :root {
+      --drop: 24rem;
+    }
+  }
+  body {
+    background: var(--color-forest);
+    color: white;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+  }
+  .bubble :focus-visible {
+    outline-color: var(--color-forest);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* The character's acts. These are the same movements as in the app. */
+.walker-away {
+  visibility: hidden;
+}
+.walker-walkIn {
+  animation: walk-in 2.4s linear both;
+}
+.walker-celebrate {
+  animation: jump 0.45s ease-out 3 both;
+}
+.walker-walkOut {
+  animation: walk-out 2.4s linear both;
+}
+.is-walkOut {
+  transform: scaleX(-1);
+}
+@keyframes walk-in {
+  from {
+    transform: translateX(calc(100% + var(--edge)));
+  }
+}
+@keyframes walk-out {
+  to {
+    transform: translateX(calc(100% + var(--edge)));
+  }
+}
+@keyframes jump {
+  50% {
+    transform: translateY(-2.5rem);
+  }
+}
+
+.leg,
+.arm {
+  transform-box: view-box;
+}
+.leg-front {
+  transform-origin: 68px 158px;
+}
+.leg-back {
+  transform-origin: 92px 158px;
+}
+:is(.is-walkIn, .is-walkOut) .leg-front {
+  animation: swing 0.4s ease-in-out infinite alternate;
+}
+:is(.is-walkIn, .is-walkOut) .leg-back {
+  animation: swing 0.4s ease-in-out infinite alternate-reverse;
+}
+:is(.is-walkIn, .is-walkOut) .body {
+  animation: bob 0.2s ease-in-out infinite alternate;
+}
+@keyframes swing {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+.mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.is-talk .mouth {
+  animation: speak 0.22s ease-in-out 12 alternate;
+}
+@keyframes speak {
+  to {
+    transform: scaleY(0.25);
+  }
+}
+
+.arm-front {
+  transform-origin: 38px 114px;
+}
+.arm-back {
+  transform-origin: 122px 112px;
+}
+.is-celebrate .arm-front {
+  transform: rotate(125deg);
+}
+.is-celebrate .arm-back {
+  transform: rotate(-125deg);
+}
+
+.eyes {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+}
+
+.bubble {
+  transform-origin: 70% 100%;
+  animation: pop 0.25s ease-out both;
+}
+/* The tail pointing at the character. */
+.bubble::after {
+  content: "";
+  position: absolute;
+  /* Above the tip of the character. */
+  right: calc(var(--drop) / 2 - 0.625rem);
+  bottom: -0.5rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: inherit;
+  border-radius: 0 0 0.25rem;
+  transform: rotate(45deg);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nearly instant instead of removed, because the end of an act starts the next one. */
+  .walker,
+  .bubble {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
+  .character * {
+    animation: none !important;
+  }
+  .eyes {
+    transform: none;
+  }
 }
