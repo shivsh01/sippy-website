@@ -1,4 +1,5 @@
 import { Desktop } from "@/components/Desktop";
+import { Headline } from "@/components/Headline";
 import { DropIcon } from "@/components/WaterDrop";
 import { getLatestRelease } from "@/lib/release";
 
@@ -21,13 +22,7 @@ export default async function Home() {
       </header>
 
       <div className="px-5 pt-8 pb-10 sm:px-10 lg:px-16 lg:pt-[7vh] lg:pb-32">
-        <h1 className="font-display text-[min(12vw,6rem)] lg:text-[clamp(4.5rem,7.6vw,8.5rem)] leading-[0.95] tracking-[-0.01em]">
-          Someone’s here
-          <br />
-          about your
-          <br />
-          water.
-        </h1>
+        <Headline />
         <p className="mt-7 max-w-md text-lg leading-relaxed text-pretty lg:text-xl lg:leading-relaxed">
           Sippy walks onto your Windows desktop, asks you to take a sip, and
           walks off again.
