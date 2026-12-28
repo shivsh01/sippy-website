@@ -1,58 +1,20 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useSyncExternalStore } from "react";
-import { DropIcon, WaterDrop } from "./WaterDrop";
+import { useEffect } from "react";
+import { useVisit } from "@/lib/visit";
+import { Reminder } from "./Reminder";
+import { Tray } from "./Tray";
 
 const DAILY_GOAL = 8;
 
-type Phase = "away" | "walkIn" | "talk" | "celebrate" | "walkOut";
-type Event = "call" | "drank" | "later" | "actEnded";
-
-interface Visit {
-  phase: Phase;
-  sips: number;
-  /** How often Sippy has walked in. */
-  visits: number;
-}
-
-const AFTER: Partial<Record<Phase, Phase>> = {
-  walkIn: "talk",
-  celebrate: "walkOut",
-  walkOut: "away",
-};
-
-function nextVisit(visit: Visit, event: Event): Visit {
-  const { phase, sips, visits } = visit;
-  switch (event) {
-    case "call":
-      return phase === "away"
-        ? { phase: "walkIn", sips, visits: visits + 1 }
-        : visit;
-    case "drank":
-      return phase === "talk"
-        ? { phase: "celebrate", sips: sips + 1, visits }
-        : visit;
-    case "later":
-      return phase === "talk" ? { phase: "walkOut", sips, visits } : visit;
-    case "actEnded":
-      return { ...visit, phase: AFTER[phase] ?? phase };
-  }
-}
-
-/** A working preview of a reminder: Sippy walks in, asks, reacts and leaves. */
+/** The lower part of the opening screen, where Sippy walks in on a taskbar. */
 export function Desktop() {
-  const [{ phase, sips, visits }, dispatch] = useReducer(nextVisit, {
-    phase: "away",
-    sips: 0,
-    visits: 0,
-  });
-  const character = useRef<SVGSVGElement>(null);
-  useLookAtPointer(character);
+  const [visit, dispatch] = useVisit();
 
   useEffect(() => {
     const timer = setTimeout(dispatch, 500, "call");
     return () => clearTimeout(timer);
-  }, []);
+  }, [dispatch]);
 
   return (
     <>
@@ -60,61 +22,9 @@ export function Desktop() {
         <div className="absolute inset-0 overflow-hidden">
           <Ripples />
         </div>
-        <div
-          className={`walker walker-${phase} absolute right-(--edge) bottom-0 w-(--drop)`}
-          onAnimationEnd={(event) => {
-            // Ignore the arms and legs.
-            if (event.target === event.currentTarget) dispatch("actEnded");
-          }}
-        >
-          <WaterDrop
-            ref={character}
-            className={`character is-${phase} block w-full overflow-visible`}
-          />
-        </div>
-
-        {phase === "talk" && (
-          <section
-            aria-label="A reminder from Sippy"
-            className="bubble pointer-events-auto absolute right-(--edge) bottom-[calc(var(--drop)*1.25+1.5rem)] w-72 rounded-3xl bg-white p-5 text-forest"
-          >
-            <p className="text-lg leading-snug font-bold">
-              Psst… time for a sip of water!
-            </p>
-            <div className="mt-4 flex gap-2">
-              <button
-                type="button"
-                // Only after a click on "Call Sippy back", so that keyboard users keep their place.
-                autoFocus={visits > 1}
-                className="min-h-11 cursor-pointer rounded-full bg-copper px-5 font-bold text-white transition-colors hover:bg-copper-deep"
-                onClick={() => dispatch("drank")}
-              >
-                Drank it
-              </button>
-              <button
-                type="button"
-                className="min-h-11 cursor-pointer rounded-full px-5 font-bold ring-2 ring-forest/20 transition-colors ring-inset hover:bg-forest/8"
-                onClick={() => dispatch("later")}
-              >
-                Later
-              </button>
-            </div>
-          </section>
-        )}
-
-        {phase === "away" && visits > 0 && (
-          <button
-            type="button"
-            autoFocus
-            className="pointer-events-auto absolute right-(--edge) bottom-10 min-h-12 cursor-pointer rounded-full bg-copper px-6 font-bold transition-colors hover:bg-copper-deep"
-            onClick={() => dispatch("call")}
-          >
-            Call Sippy back
-          </button>
-        )}
+        <Reminder visit={visit} dispatch={dispatch} />
       </div>
-
-      <Taskbar sips={sips} />
+      <Taskbar sips={visit.sips} />
     </>
   );
 }
@@ -140,30 +50,9 @@ function Taskbar({ sips }: { sips: number }) {
             : `${shown} of ${DAILY_GOAL} sips today`}
         </span>
       </div>
-      <div
-        className="flex items-center gap-4 whitespace-nowrap max-[24rem]:hidden"
-        aria-hidden
-      >
-        <DropIcon className="h-5 w-auto" />
-        <Clock />
-      </div>
+      <Tray className="max-[24rem]:hidden" />
     </div>
   );
-}
-
-function onTick(listener: () => void) {
-  const timer = setInterval(listener, 1000);
-  return () => clearInterval(timer);
-}
-
-function Clock() {
-  const time = useSyncExternalStore(
-    onTick,
-    () =>
-      new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
-    () => "",
-  );
-  return <span className="tabular-nums">{time}</span>;
 }
 
 /** Rings on the floor, as if the drop had just landed there. */
@@ -187,22 +76,4 @@ function Ripples() {
       ))}
     </svg>
   );
-}
-
-function useLookAtPointer(character: React.RefObject<SVGSVGElement | null>) {
-  useEffect(() => {
-    const look = ({ clientX, clientY }: PointerEvent) => {
-      const svg = character.current;
-      if (!svg) return;
-      const box = svg.getBoundingClientRect();
-      const x = clientX - (box.left + box.width * 0.45);
-      const y = clientY - (box.top + box.height * 0.5);
-      const distance = Math.hypot(x, y) || 1;
-      const reach = Math.min(distance / 60, 5);
-      svg.style.setProperty("--look-x", `${(x / distance) * reach}px`);
-      svg.style.setProperty("--look-y", `${(y / distance) * reach}px`);
-    };
-    window.addEventListener("pointermove", look);
-    return () => window.removeEventListener("pointermove", look);
-  }, [character]);
 }

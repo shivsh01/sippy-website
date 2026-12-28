@@ -14,4 +14,5 @@ npm run build
   app's GitHub releases once an hour, so a new release needs no change here.
 - Colours are in `src/app/globals.css`. White text on the orange (`ember`) is only
   readable when it is large and bold, so smaller buttons use `copper`.
-- `src/components/Desktop.tsx` is the working reminder on the opening screen.
+- `src/components/Reminder.tsx` is the working reminder. The opening screen (`Desktop.tsx`)
+  and the "Try it" section (`TryIt.tsx`) both use it.
