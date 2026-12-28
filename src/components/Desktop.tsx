@@ -45,9 +45,7 @@ function Taskbar({ sips }: { sips: number }) {
           ))}
         </span>
         <span aria-live="polite" className="whitespace-nowrap">
-          {sips >= DAILY_GOAL
-            ? "Daily goal reached"
-            : `${shown} of ${DAILY_GOAL} sips today`}
+          {sips >= DAILY_GOAL ? "Daily goal reached" : `${shown} of ${DAILY_GOAL} sips today`}
         </span>
       </div>
       <Tray className="max-[24rem]:hidden" />

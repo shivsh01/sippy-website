@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react";
 
-const BODY =
-  "M80 8 C88 38 130 72 130 114 A50 50 0 0 1 30 114 C30 72 72 38 80 8 Z";
+const BODY = "M80 8 C88 38 130 72 130 114 A50 50 0 0 1 30 114 C30 72 72 38 80 8 Z";
 
 /** The character from the app, facing left. Its limbs move with the classes in globals.css. */
 export function WaterDrop(props: ComponentProps<"svg">) {
@@ -13,21 +12,11 @@ export function WaterDrop(props: ComponentProps<"svg">) {
       {...props}
     >
       <g className="leg leg-back">
-        <path
-          d="M92 158 V192"
-          stroke="#1769b8"
-          strokeWidth="9"
-          strokeLinecap="round"
-        />
+        <path d="M92 158 V192" stroke="#1769b8" strokeWidth="9" strokeLinecap="round" />
         <path d="M97 198 H79 a8 8 0 0 1 8 -9 h10 z" fill="#8fc7ff" />
       </g>
       <g className="leg leg-front">
-        <path
-          d="M68 158 V192"
-          stroke="#1d7fd6"
-          strokeWidth="9"
-          strokeLinecap="round"
-        />
+        <path d="M68 158 V192" stroke="#1d7fd6" strokeWidth="9" strokeLinecap="round" />
         <path d="M73 198 H55 a8 8 0 0 1 8 -9 h10 z" fill="#8fc7ff" />
       </g>
       <g className="body">
@@ -55,14 +44,7 @@ export function WaterDrop(props: ComponentProps<"svg">) {
         </g>
         <ellipse cx="46" cy="119" rx="7" ry="4" fill="#ff9bb0" opacity="0.7" />
         <ellipse cx="98" cy="119" rx="7" ry="4" fill="#ff9bb0" opacity="0.7" />
-        <ellipse
-          className="mouth"
-          cx="71"
-          cy="124"
-          rx="8"
-          ry="6"
-          fill="#12355f"
-        />
+        <ellipse className="mouth" cx="71" cy="124" rx="8" ry="6" fill="#12355f" />
         <path
           className="arm arm-front"
           d="M38 114 q-20 6 -20 28"

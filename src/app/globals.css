@@ -224,7 +224,36 @@
   }
 }
 
+/* Section titles rise as they scroll into view, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  .rise {
+    animation: rise linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+.visit {
+  animation: visit 0.3s ease-out backwards;
+}
+@keyframes visit {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .rise,
+  .visit {
+    animation: none;
+  }
   :root {
     scroll-behavior: auto;
   }

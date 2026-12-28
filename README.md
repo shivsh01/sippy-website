@@ -16,3 +16,9 @@ npm run build
   readable when it is large and bold, so smaller buttons use `copper`.
 - `src/components/Reminder.tsx` is the working reminder. The opening screen (`Desktop.tsx`)
   and the "Try it" section (`TryIt.tsx`) both use it.
+- `src/app/page.tsx` puts the sections in order. Each section is one file in
+  `src/components`.
+- Phones get a "Send link to my PC" button, because they cannot run the installer.
+- The page describes the app, so check these after an app change: `Features.tsx`,
+  `Faq.tsx`, `Privacy.tsx` and `InstallSteps.tsx`.
+- `src/app/opengraph-image.png` is the picture shown when the link is shared.

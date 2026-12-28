@@ -10,15 +10,11 @@ function onTick(listener: () => void) {
 export function Tray({ className = "" }: { className?: string }) {
   const time = useSyncExternalStore(
     onTick,
-    () =>
-      new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
+    () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }),
     () => "",
   );
   return (
-    <div
-      className={`flex items-center gap-4 whitespace-nowrap ${className}`}
-      aria-hidden
-    >
+    <div className={`flex items-center gap-4 whitespace-nowrap ${className}`} aria-hidden>
       <DropIcon className="h-5 w-auto" />
       <span className="tabular-nums">{time}</span>
     </div>

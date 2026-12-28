@@ -14,11 +14,7 @@ interface Props {
  * Sippy with the speech bubble. Stands at the bottom of the nearest positioned parent, which
  * sets the size with --drop and the distance from the right side with --edge.
  */
-export function Reminder({
-  visit,
-  dispatch,
-  message = DEFAULT_MESSAGE,
-}: Props) {
+export function Reminder({ visit, dispatch, message = DEFAULT_MESSAGE }: Props) {
   const { phase, visits } = visit;
   const character = useRef<SVGSVGElement>(null);
   useLookAtPointer(character);
@@ -84,8 +80,7 @@ export function Reminder({
 
 /** The clicked button disappears, so keyboard users would have to start again from the top. */
 function takeLostFocus(button: HTMLButtonElement | null) {
-  if (document.activeElement === document.body)
-    button?.focus({ preventScroll: true });
+  if (document.activeElement === document.body) button?.focus({ preventScroll: true });
 }
 
 function useLookAtPointer(character: RefObject<SVGSVGElement | null>) {

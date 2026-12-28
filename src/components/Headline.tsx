@@ -5,9 +5,7 @@ const LINES = ["Someone’s here", "about your", "water."];
 /** The letters fall in like drops, and later react to Sippy. See globals.css. */
 export function Headline() {
   // Counts through all lines, so that the letters land one after another.
-  const firstLetter = LINES.map(
-    (_, line) => LINES.slice(0, line).join("").length,
-  );
+  const firstLetter = LINES.map((_, line) => LINES.slice(0, line).join("").length);
 
   return (
     <h1 className="headline font-display text-[min(12vw,6rem)] leading-[0.95] tracking-[-0.01em] lg:text-[clamp(4.5rem,7.6vw,8.5rem)]">

@@ -19,8 +19,7 @@ async function fetchLatestRelease(): Promise<Release> {
   const version = /^version: (\d+\.\d+\.\d+)$/m.exec(text)?.[1];
   const file = /^path: ([\w.-]+\.exe)$/m.exec(text)?.[1];
   const size = /^\s+size: (\d+)$/m.exec(text)?.[1];
-  if (!version || !file || !size)
-    throw new Error("latest.yml has an unknown format");
+  if (!version || !file || !size) throw new Error("latest.yml has an unknown format");
   return {
     version,
     url: `${RELEASES}/download/v${version}/${file}`,

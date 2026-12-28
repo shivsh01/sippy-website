@@ -20,13 +20,9 @@ function nextVisit(visit: Visit, event: VisitEvent): Visit {
   const { phase, sips, visits } = visit;
   switch (event) {
     case "call":
-      return phase === "away"
-        ? { phase: "walkIn", sips, visits: visits + 1 }
-        : visit;
+      return phase === "away" ? { phase: "walkIn", sips, visits: visits + 1 } : visit;
     case "drank":
-      return phase === "talk"
-        ? { phase: "celebrate", sips: sips + 1, visits }
-        : visit;
+      return phase === "talk" ? { phase: "celebrate", sips: sips + 1, visits } : visit;
     case "later":
       return phase === "talk" ? { phase: "walkOut", sips, visits } : visit;
     case "actEnded":

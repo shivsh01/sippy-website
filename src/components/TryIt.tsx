@@ -56,8 +56,7 @@ export function TryIt() {
           Put words in Sippy’s mouth.
         </h2>
         <p className="mt-6 max-w-md text-lg leading-relaxed text-pretty">
-          Be nice, be bossy, or use your own language. Sippy says whatever you
-          write.
+          Be nice, be bossy, or use your own language. Sippy says whatever you write.
         </p>
       </div>
 
@@ -68,11 +67,7 @@ export function TryIt() {
         <Wallpaper />
         <Notepad />
         <div className="absolute inset-x-0 top-0 bottom-11">
-          <Reminder
-            visit={visit}
-            dispatch={dispatch}
-            message={message.trim() || undefined}
-          />
+          <Reminder visit={visit} dispatch={dispatch} message={message.trim() || undefined} />
         </div>
         <div className="absolute inset-x-0 bottom-0 flex h-11 items-center justify-end bg-forest px-5 text-sm">
           <Tray />
@@ -94,20 +89,14 @@ export function TryIt() {
           onChange={(event) => say(event.target.value)}
           className="mt-3 block h-14 w-full rounded-2xl bg-white px-5 text-lg text-forest placeholder:text-forest/65"
         />
-        <p
-          id={`${id}-count`}
-          className="mt-2 text-sm text-white/80 tabular-nums"
-        >
+        <p id={`${id}-count`} className="mt-2 text-sm text-white/80 tabular-nums">
           {message.length} of {MAX_LENGTH} characters
         </p>
 
         <p className="mt-7 font-semibold" id={`${id}-ideas`}>
           Or borrow one
         </p>
-        <ul
-          aria-labelledby={`${id}-ideas`}
-          className="mt-3 flex flex-wrap gap-2.5"
-        >
+        <ul aria-labelledby={`${id}-ideas`} className="mt-3 flex flex-wrap gap-2.5">
           {IDEAS.map(({ text, lang }) => (
             <li key={text}>
               <button
@@ -135,10 +124,7 @@ function Wallpaper() {
       className="absolute inset-0 size-full"
       aria-hidden
     >
-      <path
-        d="M0 330 C140 230 260 260 380 330 S640 430 800 290 V560 H0 Z"
-        className="fill-ember"
-      />
+      <path d="M0 330 C140 230 260 260 380 330 S640 430 800 290 V560 H0 Z" className="fill-ember" />
       <path
         d="M0 440 C160 360 300 470 460 440 S700 380 800 430 V560 H0 Z"
         className="fill-copper-deep"
@@ -158,13 +144,7 @@ function Notepad() {
         Report.txt
         <span className="flex gap-3.5">
           {["M1 6h10", "M1.5 1.5h9v9h-9z", "M1.5 1.5l9 9m0-9l-9 9"].map((d) => (
-            <svg
-              key={d}
-              viewBox="0 0 12 12"
-              className="size-3"
-              fill="none"
-              stroke="currentColor"
-            >
+            <svg key={d} viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor">
               <path d={d} />
             </svg>
           ))}
@@ -173,8 +153,7 @@ function Notepad() {
       <p className="h-64 p-4 text-sm leading-relaxed lg:h-80">
         Hi team,
         <br />
-        the report is almost done. I only need to check the last three numbers
-        and then I will
+        the report is almost done. I only need to check the last three numbers and then I will
         <span className="ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-white" />
       </p>
     </div>
