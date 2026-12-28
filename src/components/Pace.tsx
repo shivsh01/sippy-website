@@ -35,31 +35,34 @@ export function Pace() {
 
       <div className="relative mt-10 h-3 rounded-full bg-white/15" aria-hidden>
         {/* The bar runs from 8 AM to 7 PM, and the working hours from 9 AM to 6 PM. */}
-        <div className="absolute inset-y-0 right-[9.09%] left-[9.09%] rounded-full bg-white/30">
+        <div className="@container absolute inset-y-0 right-[9.09%] left-[9.09%] rounded-full bg-white/30">
           {/* The sun of this day. It starts again together with new drops. */}
           <span
             key={interval}
             className="sun flow absolute top-1/2 left-0 -mt-2.5 -ml-2.5 size-5 rounded-full bg-ember ring-4 ring-ember/35"
           />
           {Array.from({ length: visits }, (_, index) => (
-            <svg
+            <span
               key={`${interval}-${index}`}
-              viewBox="26 4 108 164"
-              className="visit absolute bottom-1 h-6 w-auto -translate-x-1/2 overflow-visible"
+              className="visit absolute bottom-1 -translate-x-1/2"
               style={{
                 left: `${(((index + 1) * interval) / WORKDAY_MIN) * 100}%`,
                 animationDelay: `${index * 30}ms`,
               }}
             >
-              <path
-                className="hop flow"
+              <svg
+                viewBox="26 4 108 164"
+                className="hop flow block h-6 w-auto overflow-visible"
                 style={{ "--at": ((index + 1) * interval) / WORKDAY_MIN } as CSSProperties}
-                d="M80 8 C88 38 130 72 130 114 A50 50 0 0 1 30 114 C30 72 72 38 80 8 Z"
-                fill="#2f95ee"
-                stroke="#ffffff"
-                strokeWidth="8"
-              />
-            </svg>
+              >
+                <path
+                  d="M80 8 C88 38 130 72 130 114 A50 50 0 0 1 30 114 C30 72 72 38 80 8 Z"
+                  fill="#2f95ee"
+                  stroke="#ffffff"
+                  strokeWidth="8"
+                />
+              </svg>
+            </span>
           ))}
           <span className="absolute top-6 left-0 -translate-x-1/2 text-sm whitespace-nowrap">
             9 AM

@@ -8,7 +8,8 @@ const clamp = (value: number) => Math.min(Math.max(value, 0), 1);
  * Tells the styles what the visitor sees:
  * - [data-reveal] gets data-in once it scrolls into view.
  * - [data-scroll] gets --p, from 0 to 1: how far it has left the top of the window ("leave"),
- *   or how far a pinned scene has played ("pin").
+ *   or how far a pinned scene has played ("pin"). Only for browsers without scroll timelines.
+ * - Each part of the page gets data-away while it is outside the window.
  */
 export function ScrollEffects() {
   useEffect(() => {
@@ -24,8 +25,24 @@ export function ScrollEffects() {
     );
     for (const element of document.querySelectorAll("[data-reveal]")) observer.observe(element);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return () => observer.disconnect();
+    const presence = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        target.toggleAttribute("data-away", !isIntersecting);
+      }
+    });
+    for (const part of document.querySelectorAll("main > *, main ~ div, .card")) {
+      presence.observe(part);
+    }
+    const disconnect = () => {
+      observer.disconnect();
+      presence.disconnect();
+    };
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      CSS.supports("animation-timeline: view()")
+    ) {
+      return disconnect;
     }
 
     const scenes = document.querySelectorAll<HTMLElement>("[data-scroll]");
@@ -45,7 +62,7 @@ export function ScrollEffects() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
-      observer.disconnect();
+      disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

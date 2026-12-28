@@ -236,34 +236,48 @@
   }
 }
 
-/* The cursor is a drop that points with its tip, and gets a face on things to click. */
+/* The cursor is a drinking straw. On things to click, water runs through it. */
 @media (hover: hover) and (pointer: fine) {
   html {
     cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3C13 4 28 9 28 19a9 9 0 0 1-9 9C9 28 4 13 3 3z' fill='%232f95ee' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M23.500 15.500q1.500 2 1 4.500' stroke='%239fd2ff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
-        3 3,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke-linejoin='round'%3E%3Cpath d='M2.500 2.500L22 22L34.500 25.400' stroke='%2303170f' stroke-width='9'/%3E%3Cpath d='M4 4L22 22L33 25' stroke='white' stroke-width='6'/%3E%3Cpath d='M4 4L22 22L33 25' stroke='%23da6119' stroke-width='6' stroke-dasharray='4.500 4'/%3E%3C/svg%3E")
+        2 2,
       auto;
   }
   :is(a, button, summary, label:has(input)) {
     cursor:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3 3C16 4 36 11 36 24a12 12 0 0 1-12 12C11 36 4 16 3 3z' fill='%232f95ee' stroke='white' stroke-width='2.500' stroke-linejoin='round'/%3E%3Cellipse cx='18' cy='20' rx='2' ry='3' fill='%2312355f'/%3E%3Cellipse cx='27' cy='20' rx='2' ry='3' fill='%2312355f'/%3E%3Cpath d='M19 27q3.500 3.500 7 0' stroke='%2312355f' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
-        3 3,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke-linejoin='round'%3E%3Cpath d='M2.500 2.500L22 22L34.500 25.400' stroke='%2303170f' stroke-width='9'/%3E%3Cpath d='M4 4L22 22L33 25' stroke='white' stroke-width='6'/%3E%3Cpath d='M4 4L22 22L33 25' stroke='%232f95ee' stroke-width='6' stroke-dasharray='4.500 4'/%3E%3Cpath d='M33 26C34 30 38 32 38 35a4 4 0 0 1-9 0C29 32 32 30 33 26z' fill='%236bb7f7' stroke='%2303170f' stroke-width='1.500'/%3E%3C/svg%3E")
+        2 2,
       pointer;
   }
 }
 
 /* Water that moves by itself. The button in the header stops it. */
+:root[data-still] .wave::before,
 :root[data-still] .flow {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
+}
+/* Loops sleep outside the window, which saves work. Entrances still finish. */
+[data-away] :is(.flow, .walker, .character, .character *),
+[data-away] .wave::before {
+  animation-play-state: paused !important;
 }
 .wave {
+  overflow: hidden;
+}
+.wave::before {
+  content: "";
+  display: block;
+  width: calc(100% + 15rem);
+  height: 100%;
+  background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C40 0 80 0 120 20S200 40 240 20V40H0z'/%3E%3C/svg%3E")
     0 0 / 15rem 2.5rem repeat-x;
   animation: wave-along var(--wave-speed, 5s) linear infinite;
 }
 @keyframes wave-along {
-  to {
-    mask-position: 15rem 0;
+  from {
+    transform: translateX(-15rem);
   }
 }
 .float {
@@ -337,12 +351,77 @@
   --from: 0.1;
 }
 
+/* Browsers that can do this play the scenes without a script, in step with the scrolling. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ripples {
+      animation: ripples-grow linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    @media (width >= 64rem) {
+      .hero-copy {
+        animation: copy-lags linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+    .flood {
+      view-timeline: --flood block;
+    }
+    .flood-water {
+      animation: flood-rises linear both;
+      animation-timeline: --flood;
+      animation-range: contain 0% contain 100%;
+    }
+    .flood-line {
+      animation: line-lights-up linear both;
+      animation-timeline: --flood;
+    }
+    .flood-line-0 {
+      animation-range: contain 67% contain 79%;
+    }
+    .flood-line-1 {
+      animation-range: contain 41% contain 53%;
+    }
+    .flood-line-2 {
+      animation-range: contain 15% contain 27%;
+    }
+  }
+}
+@keyframes ripples-grow {
+  to {
+    transform: scale(1.7);
+  }
+}
+@keyframes copy-lags {
+  to {
+    transform: translateY(9rem);
+  }
+}
+@keyframes flood-rises {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(22%);
+  }
+}
+@keyframes line-lights-up {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   :is(.title .letter, .intro [style], .card) {
     opacity: 0;
   }
   :is(.title .letter, .intro [style], .card)[data-in],
-  [data-in] :is(.letter, [style]) {
+  :is(.title, .intro)[data-in] :is(.letter, [style]) {
     opacity: 1;
   }
 }
@@ -360,15 +439,12 @@
   }
 }
 .card[data-in] {
-  animation: card-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
-}
-.card:nth-child(even) {
-  --tilt: 3deg;
+  animation: card-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
 }
 @keyframes card-in {
   from {
     opacity: 0;
-    transform: translateY(5rem) rotate(var(--tilt, -3deg)) scale(0.94);
+    transform: translateY(5rem);
   }
 }
 
@@ -379,9 +455,10 @@
 .card:hover {
   translate: 0 -0.5rem;
 }
-.card[data-in] .card-title .letter {
-  animation: risen 0.6s backwards;
-  animation-delay: calc(0.35s + var(--i) * 25ms);
+/* Whole words here: five titles of single letters at once made scrolling stutter. */
+.card[data-in] .card-word {
+  animation: surface 0.45s ease-out backwards;
+  animation-delay: calc(0.3s + var(--word) * 90ms);
 }
 .card:hover .card-title .letter > span {
   animation: ripple 0.45s ease-in-out;
@@ -397,14 +474,14 @@
 }
 @keyframes sun {
   from {
-    left: 0;
+    transform: none;
     opacity: 1;
   }
   97% {
     opacity: 1;
   }
   to {
-    left: 100%;
+    transform: translateX(100cqw);
     opacity: 0;
   }
 }
@@ -414,13 +491,13 @@
 }
 @keyframes hop {
   2.5% {
-    transform: translateY(-90px);
+    transform: translateY(-0.8rem);
   }
   5% {
     transform: none;
   }
   6.5% {
-    transform: translateY(-25px);
+    transform: translateY(-0.22rem);
   }
   8% {
     transform: none;
@@ -640,11 +717,11 @@
 @keyframes clip-row {
   0%,
   23% {
-    background-color: rgb(218 97 25 / 0.22);
+    opacity: 1;
   }
   25%,
   to {
-    background-color: transparent;
+    opacity: 0;
   }
 }
 .card[data-in] .cat {
@@ -819,6 +896,7 @@
   .card,
   .bar,
   .goal-line,
+  .wave::before,
   .flow {
     animation: none !important;
     transition: none;

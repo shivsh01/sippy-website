@@ -13,7 +13,7 @@ const BUBBLES = [
 /** The page stands still while scrolling fills the window with water, and Sippy floats up. */
 export function Flood() {
   return (
-    <section data-scroll="pin" aria-labelledby="flood-title" className="flood relative h-[280vh]">
+    <section data-scroll="pin" aria-labelledby="flood-title" className="flood relative h-[220vh]">
       <div className="flood-window sticky top-0 h-dvh overflow-hidden">
         <div aria-hidden className="flood-water absolute inset-0 text-water">
           <div className="absolute right-[8%] bottom-[calc(100%-1.75rem)] w-32 lg:right-[14%] lg:w-52">

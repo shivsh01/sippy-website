@@ -6,7 +6,7 @@ import { onSplash } from "@/lib/water";
 const GRAVITY = 1500;
 const MAX_DROPS = 160;
 /** The mouse loses a drop after moving this far, in pixels. */
-const TRAIL_STEP = 34;
+const TRAIL_STEP = 90;
 const DRIP_EVERY_MS = 1300;
 const COLORS = ["#2f95ee", "#6bb7f7", "#9fd2ff"];
 
@@ -71,6 +71,7 @@ export function WaterLayer() {
       // Runs only while there is something to draw.
       if (!frame) {
         last = performance.now();
+        surface.style.visibility = "visible";
         frame = requestAnimationFrame(draw);
       }
     };
@@ -126,6 +127,8 @@ export function WaterLayer() {
       rings = rings.filter((ring) => ring.age < 0.6);
       context.globalAlpha = 1;
       frame = drops.length || rings.length ? requestAnimationFrame(draw) : 0;
+      // An empty layer over the whole window would still cost time while scrolling.
+      if (!frame) surface.style.visibility = "hidden";
     };
 
     let trail: { x: number; y: number } | undefined;
@@ -135,11 +138,11 @@ export function WaterLayer() {
       const moved = { x: x - trail.x, y: y - trail.y };
       if (Math.hypot(moved.x, moved.y) < TRAIL_STEP) return;
       trail = { x, y };
-      // From the round end of the cursor.
+      // From the tip of the straw.
       add({
-        x: x + 18,
-        y: y + 20,
-        vx: moved.x * 1.5 + between(-30, 30),
+        x: x + 4,
+        y: y + 8,
+        vx: moved.x * 0.6 + between(-30, 30),
         vy: between(-40, 40),
         life: 0.8,
       });
@@ -182,7 +185,11 @@ export function WaterLayer() {
   }, []);
 
   return (
-    <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 z-50 size-full" />
+    <canvas
+      ref={canvas}
+      aria-hidden
+      className="pointer-events-none invisible fixed inset-0 z-50 size-full"
+    />
   );
 }
 

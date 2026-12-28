@@ -85,7 +85,11 @@ function Feature({
         <span aria-hidden>
           {title.split(" ").map((word, index, words) => [
             index > 0 && " ",
-            <span key={index} className="inline-block whitespace-nowrap">
+            <span
+              key={index}
+              className="card-word inline-block whitespace-nowrap"
+              style={{ "--word": index } as CSSProperties}
+            >
               {Array.from(word, (letter, position) => (
                 <span
                   key={position}
@@ -210,12 +214,13 @@ function Clips() {
       <div className="flex gap-4">
         <ul className="grow divide-y divide-forest/15 border-y border-forest/15 font-medium">
           {["walk-in.webm", "idle.webm", "talk.webm", "walk-out.webm"].map((file, index) => (
-            <li
-              key={file}
-              className="clip-row flow px-2 py-2.5"
-              style={{ "--i": index } as CSSProperties}
-            >
-              {file}
+            <li key={file} className="relative px-2 py-2.5">
+              <span
+                aria-hidden
+                className="clip-row flow absolute inset-0 bg-ember/22 opacity-0"
+                style={{ "--i": index } as CSSProperties}
+              />
+              <span className="relative">{file}</span>
             </li>
           ))}
         </ul>
