@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Cat } from "./Cat";
 import { DragAround } from "./DragAround";
 import { Intro } from "./Intro";
 import { Pace } from "./Pace";
@@ -79,26 +80,64 @@ function Feature({
 }) {
   return (
     <article data-reveal className={`card flex flex-col rounded-3xl p-6 sm:p-8 ${className}`}>
-      <h3 className="text-2xl leading-tight font-bold">{title}</h3>
+      <h3 className="card-title text-2xl leading-tight font-bold">
+        <span className="sr-only">{title}</span>
+        <span aria-hidden>
+          {title.split(" ").map((word, index, words) => [
+            index > 0 && " ",
+            <span key={index} className="inline-block whitespace-nowrap">
+              {Array.from(word, (letter, position) => (
+                <span
+                  key={position}
+                  className="letter"
+                  style={
+                    { "--i": words.slice(0, index).join("").length + position } as CSSProperties
+                  }
+                >
+                  <span>{letter}</span>
+                </span>
+              ))}
+            </span>,
+          ])}
+        </span>
+      </h3>
       <p className="mt-3 max-w-md leading-relaxed text-pretty">{text}</p>
       <div className="mt-auto pt-8">{children}</div>
     </article>
   );
 }
 
-/** A film in fullscreen, with Sippy waiting outside. */
+/** A film plays in fullscreen. Sippy peeks, hides again, and comes out when it is over. */
 function Film() {
   return (
     <div className="relative mr-14" aria-hidden>
       <div className="absolute right-0 bottom-0 w-24 translate-x-14">
-        <WaterDrop className="character is-idle block w-full overflow-visible" />
+        <div className="peek flow">
+          <WaterDrop className="character is-idle block w-full overflow-visible" />
+        </div>
       </div>
-      <div className="relative flex h-44 flex-col justify-end rounded-xl border-4 border-[#03170f] bg-forest p-4">
-        <svg viewBox="0 0 24 24" className="absolute inset-0 m-auto size-14 fill-white">
-          <path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.5-6.5a.8.8 0 0 0 0-1.4L9.200 4.800A.8.8 0 0 0 8 5.500z" />
+      <div className="relative h-44 overflow-hidden rounded-xl border-4 border-[#03170f] bg-forest">
+        <div className="film-sun flow absolute top-6 left-[58%] size-12 rounded-full bg-ember" />
+        {/* Two equal halves, so that the hills can roll on without a jump. */}
+        <svg
+          viewBox="0 0 800 100"
+          preserveAspectRatio="none"
+          className="hills flow absolute bottom-0 left-0 h-24 w-[200%]"
+        >
+          <path
+            d="M0 50 C100 0 100 0 200 50 S300 100 400 50 C500 0 500 0 600 50 S700 100 800 50 V100 H0 Z"
+            className="fill-copper-deep"
+          />
+          <path
+            d="M0 70 C50 40 50 40 100 70 S150 100 200 70 S250 40 300 70 S350 100 400 70 S450 40 500 70 S550 100 600 70 S650 40 700 70 S750 100 800 70 V100 H0 Z"
+            className="fill-taskbar"
+          />
         </svg>
-        <div className="h-1.5 rounded-full bg-white/25">
-          <div className="h-full w-3/5 rounded-full bg-ember" />
+        <p className="the-end flow absolute inset-0 grid place-items-center bg-forest font-display text-3xl opacity-0">
+          The end
+        </p>
+        <div className="absolute inset-x-4 bottom-4 h-1.5 overflow-hidden rounded-full bg-white/30">
+          <div className="film-time flow h-full origin-left scale-x-60 rounded-full bg-ember" />
         </div>
       </div>
     </div>
@@ -125,15 +164,30 @@ function Week() {
         aria-label={`Example week: ${WEEK.map(({ day, sips }) => `${day} ${sips}`).join(", ")} sips. The goal is ${GOAL}.`}
       >
         <div className="relative grid h-40 grid-cols-7 items-end gap-2">
-          {WEEK.map(({ day, sips }) => (
+          {WEEK.map(({ day, sips }, index) => (
             <div
               key={day}
-              className={`rounded-t-md ${sips >= GOAL ? "bg-ember" : "bg-white/30"}`}
-              style={{ height: `${(sips / MOST) * 100}%` }}
-            />
+              className="bar relative"
+              style={{ height: `${(sips / MOST) * 100}%`, "--i": index } as CSSProperties}
+            >
+              <div
+                className={`size-full rounded-t-md ${sips >= GOAL ? "bg-ember" : "bg-white/30"} ${index === WEEK.length - 1 ? "gulp flow" : ""}`}
+              />
+              {index === WEEK.length - 1 && (
+                <svg
+                  viewBox="26 4 108 164"
+                  className="sip flow absolute bottom-full left-1/2 -ml-2 w-4 opacity-0"
+                >
+                  <path
+                    d="M80 8 C88 38 130 72 130 114 A50 50 0 0 1 30 114 C30 72 72 38 80 8 Z"
+                    fill="#6bb7f7"
+                  />
+                </svg>
+              )}
+            </div>
           ))}
           <div
-            className="absolute inset-x-0 border-t-2 border-dashed border-white"
+            className="goal-line absolute inset-x-0 border-t-2 border-dashed border-white"
             style={{ bottom: `${(GOAL / MOST) * 100}%` }}
           />
         </div>
@@ -153,13 +207,30 @@ function Week() {
 function Clips() {
   return (
     <div>
-      <ul className="divide-y divide-forest/15 border-y border-forest/15 font-medium">
-        {["walk-in.webm", "idle.webm", "talk.webm", "walk-out.webm"].map((file) => (
-          <li key={file} className="py-2.5">
-            {file}
-          </li>
-        ))}
-      </ul>
+      <div className="flex gap-4">
+        <ul className="grow divide-y divide-forest/15 border-y border-forest/15 font-medium">
+          {["walk-in.webm", "idle.webm", "talk.webm", "walk-out.webm"].map((file, index) => (
+            <li
+              key={file}
+              className="clip-row flow px-2 py-2.5"
+              style={{ "--i": index } as CSSProperties}
+            >
+              {file}
+            </li>
+          ))}
+        </ul>
+        {/* The cat plays the file that is lit up. */}
+        <div aria-hidden className="relative w-28 shrink-0 overflow-hidden">
+          <div className="cat flow absolute bottom-0 left-1 w-24">
+            <div className="waddle flow">
+              <Cat className="block w-full" />
+            </div>
+          </div>
+          <span className="cat-says flow absolute top-1 left-2 rounded-xl bg-forest px-3 py-1.5 text-sm font-bold text-white opacity-0">
+            Drink!
+          </span>
+        </div>
+      </div>
       <a
         href="https://github.com/shivsh01/sippy/blob/main/docs/characters.md"
         className="mt-5 inline-block py-1 font-bold underline underline-offset-4 focus-visible:outline-forest"
